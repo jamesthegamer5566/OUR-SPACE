@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Space</title>
+<style>
+:root{--blue:#39bfff;--deep:#071a35;--panel:rgba(7,18,38,.88);--ink:#edf7ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);min-height:100vh;background:#061326 url('pokemon.webp') center/cover fixed no-repeat}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(115deg,rgba(2,9,22,.72),rgba(3,18,40,.50));pointer-events:none;z-index:-1}
+header{background:rgba(3,13,31,.94);border-bottom:1px solid #20baff88;color:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 3px 14px #163d5c55}
+.brand{font-size:1.7rem;font-weight:900;letter-spacing:.5px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.btn{border:1px solid #2a9ed4;border-radius:12px;padding:10px 15px;background:#102846;color:#e8f7ff;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #061426}
+nav button.active,nav button:hover,.btn.primary{background:#087fc0;color:#fff;border-color:#65d5ff}
+main{max-width:1050px;margin:24px auto;padding:0 14px 90px}
+.panel{background:var(--panel);border:1px solid #36baff88;border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 10px 30px #0008;backdrop-filter:blur(9px)}
+h1,h2,h3{margin-top:0;color:#76d8ff}
+.hero{text-align:center;padding:35px 20px}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);margin-bottom:8px}
+.hero p{font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.game-card{background:rgba(11,35,62,.94);border:1px solid #2c9fd4;border-radius:16px;padding:16px;color:#eaf7ff}
+.game-card img{max-width:100%;max-height:125px;object-fit:contain;display:block;margin:0 auto 12px}
+.hidden{display:none!important}
+.small{font-size:.9rem;color:#b7d2e8}
+.pill{display:inline-block;background:#123d61;color:#dff6ff;padding:5px 10px;border-radius:99px;font-weight:800;font-size:.82rem}
+#musicbar{position:fixed;left:12px;bottom:12px;z-index:10;background:rgba(4,16,35,.96);color:#eaf7ff;border:1px solid #36baff;border-radius:15px;padding:10px 12px;box-shadow:0 5px 20px #17324d55;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 24px)}
+#musicbar button,.action{border:1px solid #299ed6;border-radius:9px;background:#12395b;color:#eaf7ff;font-weight:800;padding:8px 11px;cursor:pointer}
+input[type=range]{width:90px}
+#noobButton{position:fixed;right:14px;bottom:14px;z-index:12;border:3px solid white;border-radius:50%;width:72px;height:72px;background:#ffe66d;cursor:pointer;box-shadow:0 5px 18px #183d5a66;padding:5px}
+#noobButton img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+#modal{position:fixed;inset:0;background:#071a2dbb;z-index:20;display:grid;place-items:center;padding:18px}
+#modal .dialog{max-width:430px;width:100%;text-align:center;background:#fff;border:4px solid #ffe66d;border-radius:22px;padding:25px;box-shadow:0 15px 55px #0007}
+#modal .dialog img{width:100px;height:100px;object-fit:contain}
+#board{display:grid;grid-template-columns:repeat(8,minmax(28px,1fr));gap:4px;max-width:440px;margin:15px auto;background:#092b4b;padding:8px;border-radius:12px}
+.tile{aspect-ratio:1;border:2px solid #a8e2ff;border-right-color:#4c9bc9;border-bottom-color:#4c9bc9;border-radius:5px;background:#8ed5fa;font-weight:900;font-size:1rem;cursor:pointer;color:#154c77}
+.tile.revealed{background:#e8f7ff;border:1px solid #c4e8fa;cursor:default}
+.tile.flagged{background:#b4e7ff}
+#kirbyTap{border:0;background:transparent;cursor:pointer;display:block;margin:10px auto}
+#kirbyTap img{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 5px 4px #0002)}
+.meter{height:18px;background:#d6eaf6;border-radius:99px;overflow:hidden;border:1px solid #9bc9df}
+.meter>div{height:100%;width:0;background:linear-gradient(90deg,#ff9ac8,#ffda58);transition:width .15s}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stat{background:#12395b;color:#eaf7ff;border:1px solid #2a9ed4;padding:9px 13px;border-radius:12px;font-weight:800}
+select{padding:8px;border-radius:9px;border:1px solid #299ed6;background:#0b2744;color:#eaf7ff}
+footer{text-align:center;color:#fff;text-shadow:0 1px 4px #17466b;padding:15px}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}#musicbar{right:92px}#noobButton{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🌟 My Space</div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="games">Games</button>
+    <button data-page="about">About</button>
+    <button data-page="activities">Activities</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="page">
+  <div class="panel hero">
+    <h1>🌟 🎮 🌈</h1>
+    <p><b>Welcome to MySpace, your own little corner of the internet.</b></p>
+    <button class="btn primary" onclick="showPage('games')">🎮 Explore the Games</button>
+  </div>
+  <div class="grid">
+    <div class="panel"><h2>⭐ Kirby Clicker</h2><p>Click Kirby, earn Star Credits, level up, and collect different forms.</p></div>
+    <div class="panel"><h2>💣 Minesweeper</h2><p>A classic mine-finding challenge with a fresh light-blue look.</p></div>
+    <div class="panel"><h2>🎨 Activities</h2><p>Take a break and explore the fun corner of My Space.</p></div>
+  </div>
+</section>
+<section id="games" class="page hidden">
+  <div class="panel"><h1>🎮 Games</h1><p>Choose a game to play!</p>
+    <div class="grid">
+      <div class="game-card"><img src="kirby.webp" alt="Kirby"><h2>⭐ Kirby Clicker</h2><p>Collect Star Credits and unlock skins.</p><button class="btn primary" onclick="openGame('kirbyGame')">Play Kirby Clicker</button></div>
+      <div class="game-card"><div style="font-size:5rem;text-align:center">💣</div><h2>💣 Minesweeper</h2><p>Find every safe tile and avoid the mines.</p><button class="btn primary" onclick="openGame('mineGame')">Play Minesweeper</button></div>
+    </div>
+  </div>
+  <section id="kirbyGame" class="panel hidden">
+    <button class="action" onclick="closeGames()">← Back to games</button>
+    <h2>⭐ Kirby Clicker</h2>
+    <div class="stats"><div class="stat">Level: <span id="level">1</span></div><div class="stat">⭐ Credits: <span id="credits">0</span></div><div class="stat">XP: <span id="xp">0</span>/<span id="xpNeed">60</span></div></div>
+    <button id="kirbyTap" aria-label="Click Kirby to earn credits"><img src="kirby.webp" alt="Tap Kirby"></button>
+    <p style="text-align:center"><b>Tap Kirby to earn credits and XP!</b></p>
+    <div class="panel"><h3>⚡ Special Attack Meter</h3><div class="meter"><div id="specialFill"></div></div><p id="specialText">0/12 clicks charged. Special attacks are optional!</p><button class="btn primary" id="specialBtn" disabled>⚡ Use Special Attack</button></div>
+    <div class="grid">
+      <div class="game-card"><h3>👑 Skin Collection</h3><p id="skinName">🩷 Classic Kirby</p><p class="small" id="skinStatus">Unlocked at Level 1</p><select id="skinSelect" aria-label="Choose unlocked Kirby skin"></select></div>
+      <div class="game-card"><h3>🛍️ Upgrades</h3><p>Stronger clicks: <b id="power">+1</b> credit per click</p><button class="btn" id="upgradeBtn">Buy +1 power — 25 ⭐</button><p class="small">Auto-clicker and more upgrades can be added later.</p></div>
+    </div>
+  </section>
+  <section id="mineGame" class="panel hidden">
+    <button class="action" onclick="closeGames()">← Back to games</button>
+    <h2>💣 Minesweeper — Blue Edition</h2>
+    <div class="stats"><div class="stat">💣 Mines: 10</div><div class="stat">Safe tiles: <span id="safeCount">0</span>/54</div><div class="stat" id="mineStatus">Find the safe tiles!</div></div>
+    <p style="text-align:center"><button class="action" id="flagMode">🚩 Flag mode: OFF</button> <button class="action" id="newBoard">🙂 New game</button></p>
+    <div id="board" aria-label="Minesweeper board"></div>
+    <p class="small" style="text-align:center">Tap a tile to reveal it. Turn on Flag mode to mark a suspected mine.</p>
+  </section>
+</section>
+<section id="about" class="page hidden">
+  <div class="panel"><h1>ℹ️ About My Space</h1><p>Welcome! My Space is a personal gaming corner with mini-games and activities.</p>
+  <h2>📖 How to Play Kirby Clicker</h2>
+  <ol>
+    <li><b>Earn Star Credits:</b> Click Kirby. Every click earns credits and XP.</li>
+    <li><b>Level Up:</b> Earn XP to increase your level and unlock more Kirby skins.</li>
+    <li><b>Unlock Skins:</b> New forms become available at certain levels.</li>
+    <li><b>Special Attacks:</b> Click to charge the meter. At Level 1, 12 clicks charge an attack worth 50 Star Credits. Higher levels increase the charge requirement and reward.</li>
+    <li><b>Optional:</b> You can keep clicking normally. You never have to use a special attack.</li>
+    <li><b>Upgrades:</b> Spend Star Credits to increase credits earned per click.</li>
+  </ol>
+  <h2>💣 How to Play Minesweeper</h2><p>Reveal safe tiles, avoid mines, and use Flag mode to mark tiles you think contain a mine.</p>
+  </div>
+</section>
+<section id="activities" class="page hidden">
+  <div class="panel">
+    <h1>👨‍👩‍👧‍👦 Family Activities</h1>
+    <p>Looking for something fun to do together? Here are a few ideas for the whole family!</p>
+    <div class="grid">
+      <div class="game-card"><h2>🎲 Family Game Night</h2><p>Choose a board game, card game, or video game. May the best player win!</p></div>
+      <div class="game-card"><h2>🍿 Movie Night</h2><p>Take turns picking a movie, make some popcorn, and get cozy.</p></div>
+      <div class="game-card"><h2>🥪 Make a Snack</h2><p>Make a snack together and give your creation the fanciest name possible.</p></div>
+      <div class="game-card"><h2>🌳 Go Outside</h2><p>Get some fresh air and enjoy the outdoors. Just don't get eaten by the sun. ☀️</p></div>
+      <div class="game-card"><h2>🧱 Build Something</h2><p>Use LEGO, blocks, or craft supplies to build something awesome.</p></div>
+      <div class="game-card"><h2>🗺️ Treasure Hunt</h2><p>Hide a small object and give everyone clues to find it.</p></div>
+      <div class="game-card"><h2>🎨 Drawing Challenge</h2><p>Everyone draws a Pokémon, Kirby, or a completely made-up creature.</p></div>
+      <div class="game-card"><h2>😂 Joke Contest</h2><p>Tell your funniest jokes. The groan-worthy ones might be the winners.</p></div>
+    </div>
+    <div class="game-card" style="margin-top:16px"><h2>🌈 Need a random idea?</h2><button class="btn" onclick="document.getElementById('familyPick').textContent=familyActivities[Math.floor(Math.random()*familyActivities.length)]">Pick a family activity</button><p id="familyPick" aria-live="polite"></p></div>
+  </div>
+</section>
+</main>
+<footer>Made with OpenAI by James</footer>
+
+<div id="musicbar"><b>🎵 Site music</b><button id="musicPlay">▶ Play</button><button id="musicMute">🔇 Mute</button><label class="small">Volume <input id="musicVolume" type="range" min="0" max="1" step=".05" value=".5"></label><span class="small" id="musicNote">Choose a background track later</span></div>
+<audio id="siteMusic" loop></audio>
+<button id="noobButton" title="Secret credits"><img src="noob.webp" alt="Secret NOOB button"></button>
+<div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
+ <div class="dialog"><img src="noob.webp" alt="Roblox noob"><h2 id="creditsTitle">😎 SECRET CREDITS</h2><p><b>MySpace</b><br>This is just a little joke.</p><h3>Mom, Dad, if you see this, please give me 20 dollars 😂</h3><button class="btn primary" id="closeModal">Close</button></div>
+</div>
+<audio id="congrats" src="roblox-congrats.mp3" preload="auto"></audio><audio id="monsterMash" src="monster-mash-roblox-potion.mp3" preload="auto"></audio><audio id="hiSound" src="roblox-hi-sound.mp3" preload="none"></audio>
+<script>
+const pages=['home','games','about','activities'];
+function showPage(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));closeGames();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openGame(id){document.getElementById('kirbyGame').classList.add('hidden');document.getElementById('mineGame').classList.add('hidden');document.getElementById(id).classList.remove('hidden');}
+function closeGames(){document.getElementById('kirbyGame').classList.add('hidden');document.getElementById('mineGame').classList.add('hidden');}
+const challenges=['Make up a name for a tiny dragon.','Find something nearby that is blue.','Invent a new video game title.','Draw a star in the air with your finger.'];
+const familyActivities=['Have a family game night!','Make a snack together and invent a silly name for it.','Go outside for some fresh air—but don’t get eaten by the sun! ☀️','Have a family movie night.','Build something together with blocks or LEGO.','Try a family joke contest.'];
+// Secret NOOB popup: play the two supplied sounds one after the other.
+const modal=document.getElementById('modal'), congrats=document.getElementById('congrats'), mash=document.getElementById('monsterMash');
+document.getElementById('noobButton').addEventListener('click',async()=>{modal.classList.remove('hidden');mash.pause();mash.currentTime=0;congrats.pause();congrats.currentTime=0;congrats.onended=()=>{mash.currentTime=0;mash.play().catch(()=>{});};try{await congrats.play();}catch(e){/* Browser audio permission may require another tap. */}});
+function closeModal(){modal.classList.add('hidden');congrats.pause();mash.pause();congrats.currentTime=0;mash.currentTime=0;congrats.onended=null;}
+document.getElementById('closeModal').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+// Background music is intentionally unassigned: the uploaded Monster Mash track is reserved for the popup sequence.
+const siteMusic=document.getElementById('siteMusic');
+document.getElementById('musicPlay').addEventListener('click',()=>{if(!siteMusic.src){document.getElementById('musicNote').textContent='No background track selected yet';return;}if(siteMusic.paused){siteMusic.play();document.getElementById('musicPlay').textContent='⏸ Pause';}else{siteMusic.pause();document.getElementById('musicPlay').textContent='▶ Play';}});
+document.getElementById('musicMute').addEventListener('click',()=>{siteMusic.muted=!siteMusic.muted;document.getElementById('musicMute').textContent=siteMusic.muted?'🔊 Unmute':'🔇 Mute';});
+document.getElementById('musicVolume').addEventListener('input',e=>siteMusic.volume=Number(e.target.value));
+// Kirby Clicker progression
+let level=1,credits=0,xp=0,power=1,charged=0,used=0;
+const skins=[{name:'Classic Kirby',level:1,emoji:'🩷'},{name:'Fire Kirby',level:3,emoji:'🔥'},{name:'Sword Kirby',level:5,emoji:'⚔️'},{name:'Beam Kirby',level:8,emoji:'⚡'},{name:'Robobot Armor',level:12,emoji:'🤖'},{name:'Morpho Knight',level:20,emoji:'🦋'}];
+const xpNeed=()=>60+(level-1)*30, chargeNeed=()=>12+(level-1)*3, attackReward=()=>50*level;
+function updateKirby(){
+ document.getElementById('level').textContent=level;document.getElementById('credits').textContent=credits;document.getElementById('xp').textContent=xp;document.getElementById('xpNeed').textContent=xpNeed();document.getElementById('power').textContent='+'+power;
+ document.getElementById('specialFill').style.width=Math.min(100,charged/chargeNeed()*100)+'%';document.getElementById('specialText').textContent=charged+'/'+chargeNeed()+' clicks charged. Special attacks are optional!';
+ document.getElementById('specialBtn').disabled=charged<chargeNeed();document.getElementById('specialBtn').textContent=charged>=chargeNeed()?'⚡ Use Special Attack':'⚡ Charge your attack';
+ const unlocked=skins.filter(s=>level>=s.level);const sel=document.getElementById('skinSelect');const current=sel.value;sel.innerHTML=unlocked.map(s=>`<option value="${s.name}">${s.emoji} ${s.name}</option>`).join('');if(unlocked.some(s=>s.name===current))sel.value=current;
+ const next=skins.find(s=>level<s.level);document.getElementById('skinName').textContent=sel.options[sel.selectedIndex]?.text||'🩷 Classic Kirby';document.getElementById('skinStatus').textContent=next?'Next unlock: '+next.name+' at Level '+next.level:'All current skins unlocked!';
+}
+function clickKirby(){credits+=power;xp++;charged=Math.min(chargeNeed(),charged+1);if(xp>=xpNeed()){xp-=xpNeed();level++;}updateKirby();}
+document.getElementById('kirbyTap').addEventListener('click',clickKirby);
+document.getElementById('specialBtn').addEventListener('click',()=>{if(charged>=chargeNeed()){credits+=attackReward();charged=0;used++;updateKirby();}});
+document.getElementById('upgradeBtn').addEventListener('click',()=>{if(credits>=25){credits-=25;power++;document.getElementById('upgradeBtn').textContent='Buy +1 power — 25 ⭐';updateKirby();}});
+document.getElementById('skinSelect').addEventListener('change',e=>{const s=skins.find(x=>x.name===e.target.value);document.getElementById('skinName').textContent=s.emoji+' '+s.name;});
+updateKirby();
+// Minesweeper 8x8 with 10 mines, light-blue tiles, flag mode, flood reveal.
+const N=8,M=10;let cells=[],flagMode=false,ended=false,revealed=0;
+function newMines(){cells=Array.from({length:N*N},()=>({mine:false,near:0,open:false,flag:false}));let placed=0;while(placed<M){let i=Math.floor(Math.random()*cells.length);if(!cells[i].mine){cells[i].mine=true;placed++;}}cells.forEach((c,i)=>{let r=Math.floor(i/N),col=i%N;c.near=neighbors(r,col).filter(j=>cells[j].mine).length;});flagMode=false;ended=false;revealed=0;document.getElementById('flagMode').textContent='🚩 Flag mode: OFF';document.getElementById('mineStatus').textContent='Find the safe tiles!';drawBoard();}
+function neighbors(r,c){let a=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;let rr=r+dr,cc=c+dc;if(rr>=0&&rr<N&&cc>=0&&cc<N)a.push(rr*N+cc);}return a;}
+function drawBoard(){let b=document.getElementById('board');b.innerHTML='';cells.forEach((c,i)=>{let t=document.createElement('button');t.className='tile'+(c.open?' revealed':'')+(c.flag?' flagged':'');t.textContent=c.flag?'🚩':c.open?(c.mine?'💣':(c.near||'')):'';if(c.open&&c.near)t.style.color=['','#1765bd','#218a43','#d33','#7043a1','#a45b26','#158d9b','#333','#777'][c.near];t.disabled=c.open||ended;t.addEventListener('click',()=>pickTile(i));b.appendChild(t);});document.getElementById('safeCount').textContent=revealed;}
+function reveal(i){if(cells[i].open||cells[i].flag)return;cells[i].open=true;if(!cells[i].mine){revealed++;if(cells[i].near===0){let r=Math.floor(i/N),c=i%N;neighbors(r,c).forEach(j=>{if(!cells[j].mine)reveal(j);});}}}
+function pickTile(i){if(ended)return;if(flagMode){cells[i].flag=!cells[i].flag;drawBoard();return;}if(cells[i].flag)return;if(cells[i].mine){cells[i].open=true;ended=true;document.getElementById('mineStatus').textContent='💥 Game over! Press New game to try again.';cells.forEach(c=>{if(c.mine)c.open=true;});}else{reveal(i);if(revealed===N*N-M){ended=true;document.getElementById('mineStatus').textContent='🏆 You found every safe tile! You win!';}}drawBoard();}
+document.getElementById('flagMode').addEventListener('click',()=>{flagMode=!flagMode;document.getElementById('flagMode').textContent='🚩 Flag mode: '+(flagMode?'ON':'OFF');});
+document.getElementById('newBoard').addEventListener('click',newMines);newMines();
+</script>
+</body>
+</html>
